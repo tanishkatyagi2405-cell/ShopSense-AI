@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_product_card.html" import product_card %}
+{% block title %}Products — ShopSense AI{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h3 class="section-title mb-0">{{ selected_category or "All Products" }}</h3>
+  <div class="d-flex gap-2">
+    <select class="form-select form-select-sm" onchange="location.href='?category='+this.value+'&sort={{ sort_by }}'">
+      <option value="">All Categories</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select class="form-select form-select-sm" onchange="location.href='?category={{ selected_category or '' }}&sort='+this.value">
+      <option value="relevance" {% if sort_by == 'relevance' %}selected{% endif %}>Relevance</option>
+      <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+      <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+      <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Rating</option>
+    </select>
+  </div>
+</div>
+
+<div class="row">
+  {% for p in products %}
+    {{ product_card(p) }}
+  {% else %}
+    <p class="text-muted">No products found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

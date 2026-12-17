@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login — ShopSense AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="bg-white rounded-4 p-4 mt-4">
+      <h3 class="section-title text-center">Welcome Back</h3>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <button class="btn btn-ai w-100" type="submit">Login</button>
+      </form>
+      <p class="text-center mt-3 small">No account? <a href="{{ url_for('auth.register') }}">Sign up</a></p>
+      <div class="alert alert-light border small mt-3">
+        <strong>Demo credentials:</strong><br>
+        User: user1@example.com / Demo@1234<br>
+        Admin: admin@example.com / Admin@12345
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

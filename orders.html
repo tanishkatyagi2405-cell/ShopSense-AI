@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Orders — ShopSense AI{% endblock %}
+{% block content %}
+<h3 class="section-title"><i class="fa-solid fa-box"></i> My Orders</h3>
+
+{% if orders %}
+{% for o in orders %}
+<div class="bg-white rounded-4 p-3 mb-3">
+  <div class="d-flex justify-content-between">
+    <div>
+      <strong>Order #{{ o.order_id }}</strong>
+      <span class="badge bg-light text-dark border ms-2">{{ o.status }}</span>
+    </div>
+    <div class="text-muted small">{{ o.order_date }}</div>
+  </div>
+  <div class="mt-2">
+    {% for it in o.line_items %}
+    <div class="d-flex align-items-center py-1">
+      <img src="{{ it.image_url }}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" class="me-2">
+      <span class="flex-grow-1">{{ it.product_name }} × {{ it.quantity }}</span>
+      <span>₹{{ "{:,.0f}".format(it.price * it.quantity) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="text-end fw-bold mt-2">Total: ₹{{ "{:,.0f}".format(o.total_amount) }}</div>
+</div>
+{% endfor %}
+{% else %}
+<p class="text-muted">No orders yet.</p>
+{% endif %}
+{% endblock %}

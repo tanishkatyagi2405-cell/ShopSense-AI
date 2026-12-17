@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}My Profile — ShopSense AI{% endblock %}
+{% block content %}
+
+<h3 class="section-title"><i class="fa-solid fa-id-card"></i> My Shopping Profile</h3>
+<p class="section-sub">This profile is generated live from your views, searches, clicks, wishlist, cart, purchases, and ratings — it updates as you shop.</p>
+
+<div class="row">
+  <div class="col-md-4 mb-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Shopping Behavior</div>
+      <div class="kpi-value" style="font-size:1.3rem;">{{ profile.behavior_label }}</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Recommendation Confidence</div>
+      <div class="kpi-value">{{ profile.confidence }}%</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Signals Logged</div>
+      <div class="kpi-value">{{ profile.n_signals }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white rounded-4 p-4 mt-2">
+  <h5>Preferred Categories</h5>
+  {% if profile.preferred_categories %}
+  {% for c in profile.preferred_categories %}
+  <div class="mb-2">
+    <div class="d-flex justify-content-between small"><span>{{ c.category }}</span><span>{{ c.percent }}%</span></div>
+    <div class="progress" style="height:8px;">
+      <div class="progress-bar" style="width: {{ c.percent }}%; background: #5b3df5;"></div>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p class="text-muted">Not enough data yet — start browsing to build your profile.</p>
+  {% endif %}
+
+  <hr>
+  <div class="row">
+    <div class="col-md-6">
+      <h6>Preferred Price Range</h6>
+      {% if profile.preferred_price_range %}
+      <p>₹{{ "{:,.0f}".format(profile.preferred_price_range[0]) }} – ₹{{ "{:,.0f}".format(profile.preferred_price_range[1]) }}</p>
+      {% else %}
+      <p class="text-muted">Not yet determined</p>
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h6>Preferred Brands</h6>
+      {% if profile.preferred_brands %}
+      {% for b in profile.preferred_brands %}<span class="badge badge-cat me-1">{{ b }}</span>{% endfor %}
+      {% else %}
+      <p class="text-muted">Not yet determined</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

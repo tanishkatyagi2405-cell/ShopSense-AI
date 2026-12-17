@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Compare Products — ShopSense AI{% endblock %}
+{% block content %}
+
+<h3 class="section-title"><i class="fa-solid fa-scale-balanced"></i> AI Product Comparison</h3>
+<p class="section-sub">Select 2–4 products to compare specs, ratings, and get an AI-generated verdict.</p>
+
+<form method="get" class="row g-2 mb-4">
+  {% for i in range(4) %}
+  <div class="col-md-3">
+    <select name="pick" class="form-select" onchange="updateCompareUrl()" id="pick{{ i }}">
+      <option value="">-- Product {{ i+1 }} --</option>
+      {% for p in all_products %}
+      <option value="{{ p.product_id }}" {% if selected_ids|length > i and selected_ids[i] == p.product_id %}selected{% endif %}>{{ p.product_name }} ({{ p.category }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+</form>
+<button class="btn btn-ai mb-4" onclick="goCompare()">Compare Selected</button>
+
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+
+{% if rows %}
+<div class="table-responsive">
+<table class="table table-bordered table-compare bg-white">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      {% for r in rows %}
+      <th class="{{ 'best-col' if verdict and r.product_id == verdict.best_product_id }}">
+        {{ r.product_name }}
+        {% if verdict and r.product_id == verdict.best_product_id %}<span class="badge bg-success ms-1">Best Pick</span>{% endif %}
+      </th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Brand</td>{% for r in rows %}<td>{{ r.brand }}</td>{% endfor %}</tr>
+    <tr><td>Category</td>{% for r in rows %}<td>{{ r.category }}</td>{% endfor %}</tr>
+    <tr><td>Price</td>{% for r in rows %}<td>₹{{ "{:,.0f}".format(r.price) }}</td>{% endfor %}</tr>
+    <tr><td>Rating</td>{% for r in rows %}<td><i class="fa-solid fa-star text-warning"></i> {{ r.rating }}</td>{% endfor %}</tr>
+    <tr><td>Stock</td>{% for r in rows %}<td>{{ r.stock }}</td>{% endfor %}</tr>
+    <tr><td>Recommendation Score</td>{% for r in rows %}<td>{{ r.recommendation_score }}%</td>{% endfor %}</tr>
+    <tr><td>Overall AI Score</td>{% for r in rows %}<td><strong>{{ verdict.scores[r.product_id] }}%</strong></td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+
+{% if verdict %}
+<div class="why-panel mt-3">
+  <strong><i class="fa-solid fa-wand-magic-sparkles"></i> AI Verdict:</strong>
+  <p class="mb-0 mt-2">{{ verdict.verdict_text }}</p>
+</div>
+{% endif %}
+{% endif %}
+
+{% endblock %}
+{% block scripts %}
+<script>
+function goCompare() {
+  const ids = [];
+  for (let i = 0; i < 4; i++) {
+    const v = document.getElementById('pick' + i).value;
+    if (v) ids.push(v);
+  }
+  if (ids.length < 2) { alert('Select at least 2 products.'); return; }
+  window.location.href = "{{ url_for('products.compare') }}?ids=" + ids.join(',');
+}
+</script>
+{% endblock %}

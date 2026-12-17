@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_product_card.html" import product_card %}
+{% block title %}ShopSense AI — Personalized Shopping{% endblock %}
+{% block content %}
+
+<div class="hero-ai">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1 class="display-6">From What You Buy to What You May Need Next.</h1>
+      <p class="lead">AI-powered recommendations, explainable at every step. Tell our AI Shopping Assistant what you need — in plain English.</p>
+      <form action="{{ url_for('products.assistant') }}" method="get" class="d-flex" style="max-width:520px;">
+        <a href="{{ url_for('products.assistant') }}" class="btn btn-light btn-lg fw-bold">
+          <i class="fa-solid fa-robot"></i> Try the AI Shopping Assistant
+        </a>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if current_user_id %}
+  <div class="d-flex justify-content-between align-items-end">
+    <div>
+      <h3 class="section-title">
+        {% if is_cold_start %}<i class="fa-solid fa-seedling text-success"></i> Picked to Get You Started{% else %}<i class="fa-solid fa-wand-magic-sparkles" style="color:#5b3df5;"></i> Recommended For You{% endif %}
+      </h3>
+      <p class="section-sub">
+        {% if is_cold_start %}Based on the interests you selected during onboarding, plus what's popular and trending right now.
+        {% else %}Personalized using your browsing history, similar shoppers, and your preference profile.{% endif %}
+      </p>
+    </div>
+    <a href="{{ url_for('products.recommendations_page') }}" class="btn btn-outline-ai btn-sm">View all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="row">
+    {% for r in recommendations %}
+      {{ product_card(r, explanation=r.explanation) }}
+    {% else %}
+      <p class="text-muted">Browse a few products and we'll start personalizing this section for you.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<h3 class="section-title mt-4"><span class="badge-trending px-2 py-1 rounded"><i class="fa-solid fa-fire"></i> Trending Now</span></h3>
+<p class="section-sub">Ranked by a weighted score of recent purchases, views, wishlist growth, rating, and growth rate — not just total sales.</p>
+<div class="row">
+  {% for p in trending %}
+    {{ product_card(p) }}
+  {% endfor %}
+</div>
+
+<h3 class="section-title mt-4">Popular Across ShopSense</h3>
+<p class="section-sub">Blending purchases, views, wishlists, cart adds, and ratings into one popularity score.</p>
+<div class="row">
+  {% for p in popular %}
+    {{ product_card(p) }}
+  {% endfor %}
+</div>
+
+{% endblock %}

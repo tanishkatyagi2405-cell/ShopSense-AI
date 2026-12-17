@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Cart — ShopSense AI{% endblock %}
+{% block content %}
+<h3 class="section-title"><i class="fa-solid fa-cart-shopping"></i> My Cart</h3>
+
+{% if items %}
+<div class="bg-white rounded-4 p-3">
+  {% for i in items %}
+  <div class="d-flex align-items-center border-bottom py-3">
+    <img src="{{ i.image_url }}" style="width:70px;height:70px;object-fit:cover;border-radius:10px;" class="me-3">
+    <div class="flex-grow-1">
+      <a href="{{ url_for('products.product_detail', product_id=i.product_id) }}" class="text-dark text-decoration-none fw-semibold">{{ i.product_name }}</a>
+      <div class="small text-muted">{{ i.brand }}</div>
+    </div>
+    <div class="fw-bold me-3">₹{{ "{:,.0f}".format(i.price) }}</div>
+    <form method="POST" action="{{ url_for('products.cart_remove', product_id=i.product_id) }}">
+      <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+    </form>
+  </div>
+  {% endfor %}
+  <div class="d-flex justify-content-between align-items-center pt-3">
+    <h5>Total: ₹{{ "{:,.0f}".format(total) }}</h5>
+    <form method="POST" action="{{ url_for('products.checkout') }}">
+      <button class="btn btn-ai btn-lg"><i class="fa-solid fa-lock"></i> Checkout</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="text-muted">Your cart is empty. <a href="{{ url_for('products.product_list') }}">Browse products</a>.</p>
+{% endif %}
+{% endblock %}

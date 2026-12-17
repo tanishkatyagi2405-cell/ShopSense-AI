@@ -1,0 +1,97 @@
+review_id,user_id,product_id,rating,review_text,created_at
+1,2,177,3,It's okay for the price.,2026-03-25T03:37:32
+2,2,47,5,"Works perfectly, very happy with this purchase.",2026-04-01T04:20:32
+3,6,256,3,"Average experience, meets basic needs.",2026-05-08T17:36:32
+4,9,85,3,Decent but nothing special.,2026-03-19T11:21:32
+5,11,111,3,Decent but nothing special.,2026-03-07T07:06:32
+6,12,91,4,"Good quality overall, minor issues only.",2026-07-08T10:46:32
+7,14,224,4,"Good quality overall, minor issues only.",2026-06-12T04:24:32
+8,14,91,5,"Great value for money, highly recommend.",2026-02-14T12:41:32
+9,15,103,5,"Works perfectly, very happy with this purchase.",2026-04-12T18:37:32
+10,16,269,5,"Excellent product, exceeded expectations.",2026-07-22T00:25:32
+11,17,153,4,"Solid pick, would buy again.",2026-03-01T16:57:32
+12,17,272,4,"Good quality overall, minor issues only.",2026-04-18T06:26:32
+13,17,270,4,"Solid pick, would buy again.",2026-03-15T06:24:32
+14,18,133,5,"Great value for money, highly recommend.",2026-04-17T07:32:32
+15,19,12,4,"Does the job well, satisfied with it.",2026-04-06T05:35:32
+16,20,266,5,"Works perfectly, very happy with this purchase.",2026-07-18T23:54:32
+17,20,197,4,"Does the job well, satisfied with it.",2026-02-08T21:14:32
+18,21,96,5,"Excellent product, exceeded expectations.",2026-05-13T20:20:32
+19,22,49,3,"Average experience, meets basic needs.",2026-06-01T10:20:32
+20,24,191,5,"Works perfectly, very happy with this purchase.",2026-03-03T12:12:32
+21,24,120,5,"Great value for money, highly recommend.",2026-05-02T13:47:32
+22,28,120,4,"Does the job well, satisfied with it.",2026-05-01T01:29:32
+23,28,246,4,"Solid pick, would buy again.",2026-04-15T15:38:32
+24,29,170,3,Decent but nothing special.,2026-05-19T10:04:32
+25,29,178,4,"Good quality overall, minor issues only.",2026-07-06T23:28:32
+26,30,80,4,"Good quality overall, minor issues only.",2026-03-31T05:51:32
+27,32,196,4,"Good quality overall, minor issues only.",2026-02-13T18:27:32
+28,32,68,4,"Does the job well, satisfied with it.",2026-06-20T06:22:32
+29,32,73,3,"Average experience, meets basic needs.",2026-05-17T18:44:32
+30,32,47,4,"Does the job well, satisfied with it.",2026-06-27T18:15:32
+31,34,16,4,"Does the job well, satisfied with it.",2026-07-09T04:36:32
+32,35,195,4,"Good quality overall, minor issues only.",2026-05-22T10:35:32
+33,37,172,5,"Works perfectly, very happy with this purchase.",2026-03-16T16:38:32
+34,37,82,2,"Below expectations, had some problems.",2026-07-12T10:26:32
+35,38,129,5,"Works perfectly, very happy with this purchase.",2026-07-01T21:31:32
+36,40,181,4,"Good quality overall, minor issues only.",2026-04-16T14:00:32
+37,45,95,5,"Works perfectly, very happy with this purchase.",2026-03-17T06:21:32
+38,49,175,4,"Does the job well, satisfied with it.",2026-06-16T00:39:32
+39,49,16,3,Decent but nothing special.,2026-04-23T14:22:32
+40,50,120,5,"Works perfectly, very happy with this purchase.",2026-05-01T10:55:32
+41,50,62,4,"Good quality overall, minor issues only.",2026-06-15T10:21:32
+42,50,238,4,"Does the job well, satisfied with it.",2026-05-13T06:43:32
+43,52,147,3,Decent but nothing special.,2026-07-05T01:34:32
+44,55,84,4,"Solid pick, would buy again.",2026-06-06T04:26:32
+45,55,210,4,"Good quality overall, minor issues only.",2026-05-30T03:34:32
+46,56,120,3,"Average experience, meets basic needs.",2026-05-02T16:19:32
+47,56,63,5,"Excellent product, exceeded expectations.",2026-05-21T09:24:32
+48,59,252,3,"Average experience, meets basic needs.",2026-07-26T22:19:32
+49,62,116,4,"Good quality overall, minor issues only.",2026-02-22T05:10:32
+50,64,102,5,"Works perfectly, very happy with this purchase.",2026-07-06T17:31:32
+51,65,119,5,"Works perfectly, very happy with this purchase.",2026-05-07T21:00:32
+52,65,84,4,"Good quality overall, minor issues only.",2026-05-09T16:02:32
+53,65,27,4,"Does the job well, satisfied with it.",2026-07-07T15:50:32
+54,67,16,5,"Excellent product, exceeded expectations.",2026-03-17T08:22:32
+55,74,79,5,"Excellent product, exceeded expectations.",2026-07-08T02:22:32
+56,79,134,4,"Good quality overall, minor issues only.",2026-05-05T13:40:32
+57,84,81,3,It's okay for the price.,2026-05-05T13:01:32
+58,87,161,5,"Great value for money, highly recommend.",2026-03-14T05:35:32
+59,94,158,4,"Does the job well, satisfied with it.",2026-08-02T00:24:32
+60,95,178,5,"Great value for money, highly recommend.",2026-06-30T22:17:32
+61,99,31,5,"Works perfectly, very happy with this purchase.",2026-07-12T14:59:32
+62,101,32,4,"Solid pick, would buy again.",2026-03-05T23:37:32
+63,101,272,5,"Great value for money, highly recommend.",2026-06-30T12:42:32
+64,102,97,4,"Good quality overall, minor issues only.",2026-04-05T15:34:32
+65,104,183,5,"Works perfectly, very happy with this purchase.",2026-06-30T19:01:32
+66,107,7,2,"Not great quality, wouldn't recommend.",2026-03-04T00:27:32
+67,108,101,3,Decent but nothing special.,2026-07-29T04:53:32
+68,109,94,4,"Good quality overall, minor issues only.",2026-05-31T06:22:32
+69,110,121,5,"Excellent product, exceeded expectations.",2026-07-15T22:14:32
+70,112,76,3,"Average experience, meets basic needs.",2026-07-18T17:36:32
+71,112,76,4,"Solid pick, would buy again.",2026-03-26T02:44:32
+72,112,51,5,"Great value for money, highly recommend.",2026-04-26T18:42:32
+73,113,146,4,"Good quality overall, minor issues only.",2026-04-26T17:49:32
+74,116,229,5,"Great value for money, highly recommend.",2026-02-27T14:57:32
+75,117,57,3,Decent but nothing special.,2026-05-01T11:36:32
+76,118,158,3,"Average experience, meets basic needs.",2026-03-16T22:19:32
+77,122,213,5,"Great value for money, highly recommend.",2026-07-22T02:33:32
+78,122,142,4,"Does the job well, satisfied with it.",2026-02-10T20:20:32
+79,123,17,4,"Good quality overall, minor issues only.",2026-02-12T12:32:32
+80,123,8,3,It's okay for the price.,2026-03-16T17:34:32
+81,123,24,5,"Works perfectly, very happy with this purchase.",2026-02-04T23:59:32
+82,128,208,4,"Good quality overall, minor issues only.",2026-05-02T14:43:32
+83,128,224,4,"Solid pick, would buy again.",2026-07-23T10:04:32
+84,130,218,4,"Good quality overall, minor issues only.",2026-05-11T16:58:32
+85,130,219,4,"Good quality overall, minor issues only.",2026-03-30T15:24:32
+86,132,158,4,"Solid pick, would buy again.",2026-05-08T20:00:32
+87,134,180,4,"Good quality overall, minor issues only.",2026-07-03T09:48:32
+88,134,166,5,"Works perfectly, very happy with this purchase.",2026-02-15T13:36:32
+89,138,232,4,"Solid pick, would buy again.",2026-04-24T09:44:32
+90,139,82,4,"Solid pick, would buy again.",2026-03-17T00:45:32
+91,143,190,4,"Solid pick, would buy again.",2026-03-17T15:03:32
+92,143,190,4,"Does the job well, satisfied with it.",2026-06-11T16:04:32
+93,145,122,5,"Excellent product, exceeded expectations.",2026-02-25T08:38:32
+94,147,55,4,"Good quality overall, minor issues only.",2026-04-01T06:35:32
+95,147,252,5,"Great value for money, highly recommend.",2026-07-12T07:07:32
+96,149,53,4,"Does the job well, satisfied with it.",2026-04-07T21:19:32

@@ -1,0 +1,34 @@
+{% macro product_card(p, explanation=None, match_score=None) %}
+<div class="col-6 col-md-4 col-lg-3 mb-4">
+  <div class="product-card position-relative">
+    <a href="{{ url_for('products.product_detail', product_id=p.product_id) }}">
+      <img src="{{ p.image_url }}" alt="{{ p.product_name }}">
+    </a>
+    {% if current_user_id %}
+    <button class="btn btn-sm btn-light position-absolute top-0 end-0 m-2 js-wishlist-btn rounded-circle"
+            data-url="{{ url_for('products.wishlist_toggle', product_id=p.product_id) }}" title="Wishlist">
+      <i class="far fa-heart"></i>
+    </button>
+    {% endif %}
+    {% if match_score is not none %}
+    <span class="match-badge position-absolute top-0 start-0 m-2">{{ match_score }}% match</span>
+    {% endif %}
+    <div class="card-body">
+      <div class="small text-muted">{{ p.brand }}</div>
+      <a href="{{ url_for('products.product_detail', product_id=p.product_id) }}" class="text-decoration-none text-dark">
+        <div class="product-title">{{ p.product_name }}</div>
+      </a>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <span class="price-tag">₹{{ "{:,.0f}".format(p.price) }}</span>
+        <span class="small"><i class="fa-solid fa-star text-warning"></i> {{ p.rating }}</span>
+      </div>
+      {% if explanation %}
+      <div class="mt-2 small text-success"><i class="fa-solid fa-wand-magic-sparkles"></i> {{ explanation }}</div>
+      {% endif %}
+      <form method="POST" action="{{ url_for('products.cart_add', product_id=p.product_id) }}" class="mt-2">
+        <button class="btn btn-outline-ai btn-sm w-100" type="submit"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endmacro %}

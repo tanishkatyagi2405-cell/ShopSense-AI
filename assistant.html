@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_product_card.html" import product_card %}
+{% block title %}AI Shopping Assistant — ShopSense AI{% endblock %}
+{% block content %}
+
+<div class="assistant-hero mb-4">
+  <h2><i class="fa-solid fa-robot"></i> AI Shopping Assistant</h2>
+  <p class="lead mb-3">Describe what you need in plain English — I'll parse your requirements and find the best matches.</p>
+  <form method="POST" class="d-flex gap-2" style="max-width:640px;">
+    <input type="text" name="query" class="form-control form-control-lg" placeholder='e.g. "I need a laptop for programming under ₹70,000"' value="{{ query }}">
+    <button class="btn btn-light btn-lg fw-bold" type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+  <div class="mt-3 small">
+    Try: "wireless headphones under 5000" · "phone with good camera and battery" · "cheap gaming laptop"
+  </div>
+</div>
+
+{% if query %}
+<div class="chat-bubble mb-4">
+  <i class="fa-solid fa-user"></i> "{{ query }}"
+</div>
+
+{% if parsed %}
+<div class="mb-3">
+  <strong>What I understood:</strong>
+  <div class="mt-2 d-flex flex-wrap gap-2">
+    {% if parsed.category %}<span class="explain-chip">Category: {{ parsed.category }}</span>{% endif %}
+    {% if parsed.max_price %}<span class="explain-chip">Max budget: ₹{{ "{:,.0f}".format(parsed.max_price) }}</span>{% endif %}
+    {% if parsed.min_rating %}<span class="explain-chip">Min rating: {{ parsed.min_rating }}</span>{% endif %}
+    {% if parsed.hinted_features %}<span class="explain-chip">Feature focus: {{ parsed.hinted_features|join(', ') }}</span>{% endif %}
+    {% if not parsed.category and not parsed.max_price and not parsed.min_rating and not parsed.hinted_features %}
+      <span class="explain-chip">General match on your description</span>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<h5 class="section-title">Best Matches</h5>
+<div class="row">
+  {% for p in results %}
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="product-card">
+      <img src="{{ p.image_url }}" alt="{{ p.product_name }}">
+      <div class="card-body">
+        <span class="match-badge">{{ p.match_score }}% match</span>
+        <div class="product-title mt-2">{{ p.product_name }}</div>
+        <div class="d-flex justify-content-between align-items-center mt-1">
+          <span class="price-tag">₹{{ "{:,.0f}".format(p.price) }}</span>
+          <span class="small"><i class="fa-solid fa-star text-warning"></i> {{ p.rating }}</span>
+        </div>
+        <div class="mt-2">
+          {% for reason in p.why %}
+          <div class="small text-success"><i class="fa-solid fa-check"></i> {{ reason }}</div>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('products.product_detail', product_id=p.product_id) }}" class="btn btn-outline-ai btn-sm w-100 mt-2">View Product</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No matches found — try rephrasing your request.</p>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

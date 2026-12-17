@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_product_card.html" import product_card %}
+{% block title %}Search — ShopSense AI{% endblock %}
+{% block content %}
+
+<h3 class="section-title">Search results for "{{ query }}"</h3>
+
+{% if parsed %}
+<div class="small text-muted mb-3">
+  Understood as:
+  {% if parsed.category %}<span class="badge badge-cat">{{ parsed.category }}</span>{% endif %}
+  {% if parsed.max_price %}<span class="badge bg-light text-dark border">under ₹{{ "{:,.0f}".format(parsed.max_price) }}</span>{% endif %}
+  {% if parsed.min_rating %}<span class="badge bg-light text-dark border">rating ≥ {{ parsed.min_rating }}</span>{% endif %}
+  {% if parsed.budget_intent %}<span class="badge bg-light text-dark border">budget-friendly</span>{% endif %}
+  {% if parsed.premium_intent %}<span class="badge bg-light text-dark border">premium</span>{% endif %}
+</div>
+{% endif %}
+
+<div class="row">
+  {% for p in results %}
+    {{ product_card(p, explanation=(p.why[0] if p.why else None), match_score=p.match_score) }}
+  {% else %}
+    <p class="text-muted">No results. Try a different query, or use the <a href="{{ url_for('products.assistant') }}">AI Shopping Assistant</a> for a natural-language search.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

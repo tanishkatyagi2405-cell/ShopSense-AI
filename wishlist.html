@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_product_card.html" import product_card %}
+{% block title %}My Wishlist — ShopSense AI{% endblock %}
+{% block content %}
+<h3 class="section-title"><i class="fa-regular fa-heart"></i> My Wishlist</h3>
+<div class="row">
+  {% for p in items %}
+    {{ product_card(p) }}
+  {% else %}
+    <p class="text-muted">Your wishlist is empty. <a href="{{ url_for('products.product_list') }}">Browse products</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

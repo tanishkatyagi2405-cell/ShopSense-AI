@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Tell Us Your Interests — ShopSense AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="bg-white rounded-4 p-4 mt-4">
+      <h3 class="section-title text-center"><i class="fa-solid fa-seedling text-success"></i> Welcome!</h3>
+      <p class="section-sub text-center">Select a few interests so we can personalize your homepage right away — this solves the "cold start" problem for brand-new shoppers like you.</p>
+      <form method="POST">
+        <div class="row">
+          {% for c in categories %}
+          <div class="col-6 mb-3">
+            <div class="form-check border rounded-3 p-3">
+              <input class="form-check-input" type="checkbox" name="interests" value="{{ c }}" id="cat{{ loop.index }}">
+              <label class="form-check-label fw-semibold" for="cat{{ loop.index }}">{{ c }}</label>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <button class="btn btn-ai w-100 mt-2" type="submit">Continue to My Personalized Homepage</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
